@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Product Recommender</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        input {
+            padding: 10px;
+            width: 300px;
+        }
+
+        button {
+            padding: 10px;
+        }
+
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🔍 Product Recommendation System</h2>
+
+    <form method="POST">
+        <input type="text" name="query" placeholder="Enter product name..." required />
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results is not none and not results.empty %}
+    <h3>Top Results:</h3>
+
+    {% for _, row in results.iterrows() %}
+    <div class="card">
+        <b>
+            <a href="https://www.flipkart.com/search?q={{ row.ProductName | urlencode }}" target="_blank"
+                style="text-decoration:none; color:#1a73e8;">
+                {{ row.ProductName }}
+            </a>
+        </b><br />
+        ⭐ Rating: {{ "%.1f"|format(row.avg_rating) }}<br />
+        💰 Price: ₹{{ row.avg_price|int }}<br />
+        📝 Reviews: {{ row.review_count }}
+    </div>
+    {% endfor %}
+
+    {% endif %}
+
+
+</body>
+
+</html>
